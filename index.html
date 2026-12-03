@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Hành trình trở thành anh hùng JS - Nguyễn Thị Thanh Vân</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;700;800&display=swap');
 
   * {
     box-sizing: border-box;
@@ -15,330 +15,522 @@
 
   body {
     font-family: 'Montserrat', sans-serif;
-    background: radial-gradient(circle at top, #1f1638 0%, #0d0a1a 60%, #05030a 100%);
+    background:
+      linear-gradient(180deg, rgba(10, 7, 22, 0.88) 0%, rgba(18, 10, 28, 0.92) 100%),
+      url("https://vcdn1-giaitri.vnecdn.net/2016/04/08/nu-sieu-anh-hung-1-4428-1460093181.jpg?w=1020&h=0&q=100&dpr=2&fit=crop&s=n314wAMqnTMl79atax7gNg") center/cover fixed;
     color: #f8fafc;
     min-height: 100vh;
     overflow-x: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 15px;
+    padding: 16px;
     user-select: none;
   }
 
-  /* Hiệu ứng rung lắc màn hình khi dính đòn mạnh */
-  @keyframes screenShake {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    15% { transform: translate(-10px, 6px) rotate(-1deg); }
-    30% { transform: translate(10px, -6px) rotate(1deg); }
-    45% { transform: translate(-8px, -4px) rotate(-0.5deg); }
-    60% { transform: translate(8px, 4px) rotate(0.5deg); }
-    75% { transform: translate(-4px, 2px); }
-  }
-  .shake {
-    animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
-  }
-
-  /* Header thông tin anh hùng */
-  .header-banner {
+  /* Thanh thông tin tổng quan */
+  .top-hud {
     width: 100%;
-    max-width: 1050px;
-    background: rgba(25, 20, 48, 0.85);
-    border: 1px solid rgba(250, 204, 21, 0.4);
-    border-radius: 14px;
+    max-width: 1080px;
+    background: rgba(17, 14, 34, 0.9);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    border-radius: 16px;
     padding: 14px 22px;
     margin-bottom: 14px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(250, 204, 21, 0.08);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), inset 0 0 25px rgba(250, 204, 21, 0.08);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    backdrop-filter: blur(8px);
   }
 
-  .hero-identity h1 {
+  .hero-id h1 {
     font-family: 'Cinzel', serif;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     color: #facc15;
-    text-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
+    text-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
   }
-
-  .hero-identity p {
-    font-size: 0.85rem;
+  .hero-id p {
+    font-size: 0.82rem;
     color: #cbd5e1;
     margin-top: 3px;
   }
 
-  .badge-class {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: #fff;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
-  }
-
-  .stats-bar {
+  .hud-stats {
     display: flex;
-    gap: 12px;
     flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
   }
 
-  .stat-pill {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 0.82rem;
+  .pill {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .pill span { color: #38bdf8; }
+  .pill.lvl {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-color: #fde047;
+    color: #0f172a;
+  }
+  .pill.lvl span { color: #0f172a; }
+  .pill.flash {
+    transform: scale(1.18);
+    border-color: #facc15;
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.65);
+  }
+
+  /* MÀN HÌNH 1: HÀNH TRÌNH LÊN CẤP (CẤP 1 -> 5) */
+  .journey-card {
+    width: 100%;
+    max-width: 1080px;
+    background: rgba(15, 16, 36, 0.92);
+    border: 2px solid rgba(250, 204, 21, 0.45);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stepper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .stepper::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 20px;
+    right: 20px;
+    height: 3px;
+    background: #334155;
+    z-index: 1;
+  }
+  .step-dot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    color: #94a3b8;
     font-weight: 600;
   }
-  .stat-pill span { color: #38bdf8; font-weight: 700; }
+  .step-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    transition: all 0.35s;
+  }
+  .step-dot.active .step-circle {
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #0f172a;
+    border-color: #fef08a;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.75);
+    transform: scale(1.12);
+  }
+  .step-dot.active { color: #fde047; }
+  .step-dot.done .step-circle {
+    background: #10b981;
+    border-color: #34d399;
+    color: #fff;
+  }
 
-  /* Sàn đấu chính */
-  .arena-container {
+  .journey-stage {
+    text-align: center;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    animation: fadeSlideIn 0.45s ease;
+  }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stage-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.65rem;
+    color: #fde047;
+    text-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+  }
+
+  .story-box {
+    max-width: 720px;
+    background: rgba(30, 41, 59, 0.7);
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: #e2e8f0;
+    text-align: left;
+  }
+
+  .stat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 6px 0;
+  }
+  .stat-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 12px;
+    padding: 12px 18px;
+    min-width: 135px;
+    text-align: center;
+  }
+  .stat-card .label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; }
+  .stat-card .val { font-size: 1.45rem; font-weight: 800; color: #38bdf8; margin-top: 4px; }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 540px;
+  }
+  .hero-input {
+    flex: 1;
+    min-width: 240px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid #475569;
+    background: #0f172a;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .hero-input:focus { border-color: #facc15; box-shadow: 0 0 12px rgba(250, 204, 21, 0.35); }
+
+  /* Thẻ chọn phân cấp */
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 820px;
+    margin-top: 6px;
+  }
+  .class-card {
+    background: linear-gradient(160deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+    border: 2px solid #475569;
+    border-radius: 14px;
+    padding: 18px 14px;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .class-card:hover {
+    border-color: #facc15;
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(250, 204, 21, 0.28);
+  }
+  .class-icon { font-size: 2.3rem; }
+  .class-name { font-family: 'Cinzel', serif; font-size: 1.15rem; color: #facc15; }
+  .class-bonus { font-size: 0.8rem; color: #cbd5e1; line-height: 1.5; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #facc15, #ea580c);
+    color: #0f172a;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(234, 88, 12, 0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 28px rgba(250, 204, 21, 0.65);
+  }
+
+  /* MÀN HÌNH 2: SÀN ĐẤU RỒNG GIÀ */
+  #battle-screen {
+    display: none;
+    width: 100%;
+    max-width: 1080px;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  @keyframes screenShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    15% { transform: translate(-12px, 6px) rotate(-1.2deg); }
+    30% { transform: translate(12px, -6px) rotate(1.2deg); }
+    45% { transform: translate(-8px, -4px) rotate(-0.6deg); }
+    60% { transform: translate(8px, 4px) rotate(0.6deg); }
+    75% { transform: translate(-4px, 2px); }
+  }
+  .shake { animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both; }
+
+  .arena {
     position: relative;
     width: 100%;
-    max-width: 1050px;
-    height: 410px;
-    background: 
-      radial-gradient(ellipse at 50% 85%, rgba(239, 68, 68, 0.18) 0%, transparent 65%),
-      linear-gradient(180deg, #16112b 0%, #26142c 65%, #140c18 100%);
-    border: 2px solid #475569;
+    height: 430px;
+    background:
+      radial-gradient(circle at 75% 30%, rgba(239, 68, 68, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 25% 40%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+      linear-gradient(180deg, #120b24 0%, #2a1026 68%, #150912 100%);
+    border: 2px solid #64748b;
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.88);
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding: 25px 50px 35px;
+    padding: 25px 52px 35px;
   }
 
-  /* Mặt đất sàn đấu */
+  /* Canvas hiệu ứng hạt lửa / tia sáng */
+  #fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+  }
+
   .arena-floor {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 65px;
-    background: linear-gradient(180deg, #1e1b2e 0%, #090710 100%);
-    border-top: 2px solid rgba(248, 113, 113, 0.35);
+    height: 68px;
+    background: linear-gradient(180deg, #271a2f 0%, #090610 100%);
+    border-top: 2px solid rgba(251, 146, 60, 0.45);
     z-index: 1;
   }
 
-  /* Khu vực nhân vật */
-  .fighter-box {
+  .fighter-col {
     position: relative;
     z-index: 5;
-    width: 300px;
+    width: 310px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  /* Thanh máu (HP Bar) */
   .hp-card {
     width: 100%;
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 10px;
-    padding: 8px 12px;
-    margin-bottom: 12px;
-    backdrop-filter: blur(4px);
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 9px 13px;
+    margin-bottom: 10px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.45);
   }
-
-  .hp-header {
+  .hp-top {
     display: flex;
     justify-content: space-between;
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin-bottom: 5px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    margin-bottom: 6px;
   }
-
   .hp-track {
     width: 100%;
-    height: 14px;
+    height: 15px;
     background: #1e293b;
-    border-radius: 7px;
+    border-radius: 8px;
     overflow: hidden;
     border: 1px solid #334155;
   }
-
   .hp-fill {
     height: 100%;
     width: 100%;
     transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .hp-hero { background: linear-gradient(90deg, #10b981, #34d399); box-shadow: 0 0 10px #10b981; }
-  .hp-dragon { background: linear-gradient(90deg, #dc2626, #f97316); box-shadow: 0 0 10px #ef4444; }
+  .hp-hero { background: linear-gradient(90deg, #059669, #34d399); box-shadow: 0 0 12px #10b981; }
+  .hp-dragon { background: linear-gradient(90deg, #b91c1c, #f97316); box-shadow: 0 0 12px #ef4444; }
 
-  .sub-stats {
+  .sub-meta {
     display: flex;
     justify-content: space-between;
     font-size: 0.72rem;
     color: #94a3b8;
-    margin-top: 5px;
+    margin-top: 6px;
+    font-weight: 600;
   }
 
-  /* Chuyển động nhân vật */
   @keyframes idleFloat {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-7px); }
+    50% { transform: translateY(-8px); }
   }
   @keyframes heroLunge {
     0% { transform: translateX(0) scale(1); }
-    40% { transform: translateX(260px) scale(1.12); }
-    65% { transform: translateX(240px) scale(1.05); }
+    38% { transform: translateX(270px) scale(1.14); }
+    62% { transform: translateX(250px) scale(1.06); }
     100% { transform: translateX(0) scale(1); }
   }
   @keyframes dragonLunge {
     0% { transform: translateX(0) scale(1); }
-    40% { transform: translateX(-230px) scale(1.12); }
-    65% { transform: translateX(-210px) scale(1.05); }
+    38% { transform: translateX(-230px) scale(1.14); }
+    62% { transform: translateX(-210px) scale(1.06); }
     100% { transform: translateX(0) scale(1); }
   }
   @keyframes dodgeAnim {
     0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
-    35% { transform: translateY(-45px) translateX(-25px) scale(0.95); opacity: 0.65; }
-    70% { transform: translateY(-25px) translateX(15px); opacity: 0.85; }
+    35% { transform: translateY(-50px) translateX(-25px) scale(0.92); opacity: 0.55; }
+    70% { transform: translateY(-20px) translateX(15px); opacity: 0.85; }
   }
   @keyframes hitFlash {
-    0%, 100% { filter: brightness(1) drop-shadow(0 10px 15px rgba(0,0,0,0.6)); }
-    25%, 75% { filter: brightness(2.8) sepia(1) hue-rotate(-50deg) saturate(6); transform: translateX(8px); }
-    50% { filter: brightness(0.6); transform: translateX(-8px); }
+    0%, 100% { filter: brightness(1) drop-shadow(0 12px 18px rgba(0,0,0,0.75)); }
+    25%, 75% { filter: brightness(3) sepia(1) hue-rotate(-50deg) saturate(7); transform: translateX(10px); }
+    50% { filter: brightness(0.5); transform: translateX(-10px); }
   }
 
-  .sprite-wrapper {
-    width: 220px;
-    height: 220px;
+  .sprite-box {
+    width: 230px;
+    height: 230px;
     display: flex;
     justify-content: center;
     align-items: center;
-    animation: idleFloat 2.8s ease-in-out infinite;
-    filter: drop-shadow(0 12px 18px rgba(0,0,0,0.7));
-    transition: transform 0.2s;
+    animation: idleFloat 2.6s ease-in-out infinite;
+    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.78));
+    transition: opacity 0.6s, transform 0.6s;
   }
-  .dragon-wrapper {
-    width: 260px;
-    height: 240px;
-    animation-delay: 0.6s;
+  .dragon-box {
+    width: 275px;
+    height: 250px;
+    animation-delay: 0.5s;
   }
 
-  .anim-hero-attack { animation: heroLunge 0.65s ease-in-out !important; }
-  .anim-dragon-attack { animation: dragonLunge 0.65s ease-in-out !important; }
-  .anim-dodge { animation: dodgeAnim 0.65s ease-out !important; }
+  .anim-hero-atk { animation: heroLunge 0.62s ease-in-out !important; }
+  .anim-dragon-atk { animation: dragonLunge 0.62s ease-in-out !important; }
+  .anim-dodge { animation: dodgeAnim 0.62s ease-out !important; }
   .anim-hit { animation: hitFlash 0.45s ease-in-out !important; }
 
-  /* Hiệu ứng tia chém & cầu lửa bay qua sân */
-  .vfx-layer {
+  /* Tia kiếm khí & Cầu lửa */
+  .slash-vfx {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 15;
-  }
-
-  .slash-arc {
-    position: absolute;
-    right: 170px;
-    bottom: 90px;
-    width: 160px;
-    height: 160px;
-    border-right: 10px solid #38bdf8;
-    border-top: 6px solid #fef08a;
+    right: 175px;
+    bottom: 95px;
+    width: 175px;
+    height: 175px;
+    border-right: 12px solid #38bdf8;
+    border-top: 7px solid #fef08a;
     border-radius: 50%;
     opacity: 0;
-    transform: rotate(-30deg) scale(0.5);
-    filter: drop-shadow(0 0 18px #38bdf8);
+    pointer-events: none;
+    z-index: 16;
+    filter: drop-shadow(0 0 22px #38bdf8);
   }
   @keyframes slashBoom {
-    0% { opacity: 1; transform: rotate(-45deg) scale(0.4); }
-    50% { opacity: 1; transform: rotate(25deg) scale(1.25); }
-    100% { opacity: 0; transform: rotate(55deg) scale(1.4); }
+    0% { opacity: 1; transform: rotate(-50deg) scale(0.35); }
+    45% { opacity: 1; transform: rotate(22deg) scale(1.25); }
+    100% { opacity: 0; transform: rotate(60deg) scale(1.45); }
   }
-  .play-slash { animation: slashBoom 0.5s ease-out forwards; }
+  .play-slash { animation: slashBoom 0.48s ease-out forwards; }
 
-  .fireball-proj {
+  .fireball-vfx {
     position: absolute;
-    right: 260px;
-    bottom: 130px;
-    width: 75px;
-    height: 45px;
-    background: radial-gradient(circle, #fef08a 15%, #f97316 55%, #dc2626 90%);
-    border-radius: 50% 20% 20% 50%;
-    box-shadow: 0 0 25px #f97316, 0 0 45px #dc2626;
+    right: 265px;
+    bottom: 140px;
+    width: 90px;
+    height: 52px;
+    background: radial-gradient(circle at 25% 50%, #ffffff 5%, #fef08a 25%, #f97316 60%, #dc2626 95%);
+    border-radius: 50% 25% 25% 50%;
+    box-shadow: 0 0 28px #f97316, 0 0 55px #dc2626;
     opacity: 0;
+    pointer-events: none;
+    z-index: 16;
   }
   @keyframes shootFire {
-    0% { opacity: 1; right: 260px; transform: scale(0.7); }
-    80% { opacity: 1; right: 720px; transform: scale(1.3); }
-    100% { opacity: 0; right: 750px; transform: scale(1.8); }
+    0% { opacity: 1; right: 265px; transform: scale(0.75); }
+    78% { opacity: 1; right: 710px; transform: scale(1.35); }
+    100% { opacity: 0; right: 755px; transform: scale(1.9); }
   }
-  .play-fire { animation: shootFire 0.55s ease-in forwards; }
+  .play-fire { animation: shootFire 0.52s ease-in forwards; }
 
-  /* Số sát thương bay lên (Floating Combat Text) */
-  .damage-popup {
+  .dmg-float {
     position: absolute;
     font-family: 'Cinzel', serif;
     font-weight: 900;
-    font-size: 1.6rem;
-    text-shadow: 0 3px 8px rgba(0,0,0,0.95), 0 0 12px currentColor;
+    font-size: 1.75rem;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.95), 0 0 14px currentColor;
     pointer-events: none;
     z-index: 25;
-    animation: floatUpFade 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: floatDmg 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
-  @keyframes floatUpFade {
-    0% { opacity: 0; transform: translateY(15px) scale(0.6); }
-    20% { opacity: 1; transform: translateY(-10px) scale(1.15); }
-    100% { opacity: 0; transform: translateY(-85px) scale(0.95); }
+  @keyframes floatDmg {
+    0% { opacity: 0; transform: translateY(15px) scale(0.55); }
+    20% { opacity: 1; transform: translateY(-10px) scale(1.2); }
+    100% { opacity: 0; transform: translateY(-95px) scale(0.95); }
   }
 
-  /* Bảng điều khiển & Nhật ký chiến đấu */
-  .bottom-panel {
-    width: 100%;
-    max-width: 1050px;
+  /* Điều khiển & Nhật ký */
+  .bottom-grid {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 14px;
-    margin-top: 14px;
   }
-
-  .control-box, .log-box {
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.25);
+  .panel-card {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.28);
     border-radius: 14px;
     padding: 16px;
   }
 
-  .btn-action {
+  .btn-ctrl {
     width: 100%;
-    padding: 13px 18px;
+    padding: 13px 16px;
     border: none;
     border-radius: 10px;
     font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
+    font-weight: 800;
+    font-size: 0.92rem;
     cursor: pointer;
     transition: all 0.2s;
+    margin-bottom: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin-bottom: 10px;
   }
-  .btn-next {
+  .btn-ctrl:last-child { margin-bottom: 0; }
+  .btn-attack {
     background: linear-gradient(135deg, #ef4444, #b91c1c);
-    color: white;
-    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.45);
+    color: #fff;
+    box-shadow: 0 5px 18px rgba(239, 68, 68, 0.45);
   }
-  .btn-next:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(239, 68, 68, 0.65); }
-  .btn-next:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-attack:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(239, 68, 68, 0.65); }
+  .btn-attack:disabled { opacity: 0.45; cursor: not-allowed; }
 
   .btn-auto {
     background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    color: white;
-    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);
+    color: #fff;
   }
   .btn-auto:hover:not(:disabled) { transform: translateY(-2px); }
 
@@ -346,47 +538,45 @@
     background: #1e293b;
     color: #e2e8f0;
     border: 1px solid #475569;
-    margin-bottom: 0;
   }
 
-  .log-title {
-    font-size: 0.85rem;
+  .log-heading {
+    font-size: 0.82rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     color: #facc15;
     margin-bottom: 8px;
-    font-weight: 700;
+    font-weight: 800;
   }
-
   .battle-log {
-    height: 135px;
+    height: 145px;
     overflow-y: auto;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     line-height: 1.55;
     padding-right: 6px;
   }
   .battle-log::-webkit-scrollbar { width: 6px; }
   .battle-log::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
 
-  .log-entry {
-    padding: 4px 8px;
+  .log-line {
+    padding: 5px 9px;
     border-radius: 6px;
-    margin-bottom: 4px;
-    background: rgba(30, 41, 59, 0.55);
+    margin-bottom: 5px;
+    background: rgba(30, 41, 59, 0.6);
     border-left: 3px solid #64748b;
   }
-  .log-hero { border-left-color: #38bdf8; color: #e0f2fe; }
-  .log-crit { border-left-color: #facc15; color: #fef08a; font-weight: 700; background: rgba(250, 204, 21, 0.12); }
-  .log-dragon { border-left-color: #f87171; color: #fee2e2; }
-  .log-miss { border-left-color: #94a3b8; color: #cbd5e1; font-style: italic; }
-  .log-win { border-left-color: #10b981; background: rgba(16, 185, 129, 0.25); color: #6ee7b7; font-weight: 700; font-size: 0.95rem; }
-  .log-lose { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.25); color: #fca5a5; font-weight: 700; font-size: 0.95rem; }
+  .l-hero { border-left-color: #38bdf8; color: #e0f2fe; }
+  .l-crit { border-left-color: #facc15; color: #fef08a; font-weight: 700; background: rgba(250, 204, 21, 0.14); }
+  .l-dragon { border-left-color: #f87171; color: #fee2e2; }
+  .l-miss { border-left-color: #94a3b8; color: #cbd5e1; font-style: italic; }
+  .l-win { border-left-color: #10b981; background: rgba(16, 185, 129, 0.28); color: #6ee7b7; font-weight: 800; }
+  .l-lose { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.28); color: #fca5a5; font-weight: 800; }
 
-  /* Modal Kết quả cuối trận */
-  .result-overlay {
+  /* Modal Kết quả */
+  .modal-bg {
     position: fixed;
     inset: 0;
-    background: rgba(5, 3, 12, 0.82);
+    background: rgba(5, 3, 12, 0.84);
     backdrop-filter: blur(6px);
     display: none;
     justify-content: center;
@@ -394,432 +584,468 @@
     z-index: 100;
     padding: 20px;
   }
-  .result-modal {
+  .modal-box {
     background: linear-gradient(145deg, #1e1b38, #0f172a);
     border: 2px solid #facc15;
     border-radius: 20px;
-    max-width: 480px;
+    max-width: 500px;
     width: 100%;
-    padding: 30px;
+    padding: 32px;
     text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.9);
-    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 22px 65px rgba(0, 0, 0, 0.92);
+    animation: popModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
-  @keyframes popIn {
+  @keyframes popModal {
     from { transform: scale(0.7); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
   }
-  .result-modal h2 {
-    font-family: 'Cinzel', serif;
-    font-size: 1.8rem;
-    margin-bottom: 12px;
-  }
-  .result-modal p {
-    color: #cbd5e1;
-    line-height: 1.6;
-    margin-bottom: 22px;
-  }
-  .btn-replay {
-    background: linear-gradient(135deg, #facc15, #eab308);
-    color: #0f172a;
-    font-weight: 800;
-    border: none;
-    padding: 12px 28px;
-    border-radius: 10px;
-    font-size: 1rem;
-    cursor: pointer;
-  }
+  .modal-box h2 { font-family: 'Cinzel', serif; font-size: 1.85rem; margin-bottom: 12px; }
+  .modal-box p { color: #cbd5e1; line-height: 1.65; margin-bottom: 24px; font-size: 0.96rem; }
 
   @media (max-width: 820px) {
-    .arena-container { padding: 15px 15px 30px; height: 360px; }
-    .sprite-wrapper { width: 145px; height: 145px; }
-    .dragon-wrapper { width: 170px; height: 165px; }
-    .fighter-box { width: 46%; }
-    .bottom-panel { grid-template-columns: 1fr; }
+    .class-grid { grid-template-columns: 1fr; }
+    .arena { padding: 15px 14px 30px; height: 370px; }
+    .sprite-box { width: 145px; height: 145px; }
+    .dragon-box { width: 175px; height: 165px; }
+    .fighter-col { width: 47%; }
+    .bottom-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-  <!-- Thanh thông tin nhân vật -->
-  <div class="header-banner">
-    <div class="hero-identity">
-      <h1 id="ui-hero-title">⚔️ Nguyễn Thị Thanh Vân — Anh Hùng JS</h1>
-      <p id="ui-hero-sub">MSSV: 88243020313 • Cấp độ: 5 • XP: 1250</p>
+  <!-- THANH CHỈ SỐ ANH HÙNG (CẬP NHẬT REAL-TIME KHI LÊN CẤP) -->
+  <div class="top-hud">
+    <div class="hero-id">
+      <h1 id="hud-name">⚔️ Nguyễn Thị Thanh Vân — Anh Hùng JS</h1>
+      <p id="hud-sub">MSSV: 88243020313 • Phân cấp: <b id="hud-class">Tân Thủ</b></p>
     </div>
-    <div class="stats-bar">
-      <div class="badge-class" id="ui-class-badge">Chưa phân cấp</div>
-      <div class="stat-pill">💪 Sức mạnh: <span id="ui-str">0</span></div>
-      <div class="stat-pill">⚡ Nhanh nhẹn: <span id="ui-agi">0</span></div>
-      <div class="stat-pill">🧠 Trí tuệ: <span id="ui-int">0</span></div>
-    </div>
-  </div>
-
-  <!-- Sàn đấu -->
-  <div class="arena-container" id="arena">
-    <div class="vfx-layer" id="vfx-layer">
-      <div class="slash-arc" id="slash-vfx"></div>
-      <div class="fireball-proj" id="fire-vfx"></div>
-    </div>
-
-    <!-- Nhân vật Anh Hùng (Vector Art sống động) -->
-    <div class="fighter-box" id="hero-box">
-      <div class="hp-card">
-        <div class="hp-header">
-          <span style="color:#34d399;">🛡️ ANH HÙNG</span>
-          <span id="hero-hp-text">105 / 105</span>
-        </div>
-        <div class="hp-track">
-          <div class="hp-fill hp-hero" id="hero-hp-bar"></div>
-        </div>
-        <div class="sub-stats">
-          <span id="hero-atk-info">ATK: 0</span>
-          <span id="hero-crit-info">CRIT: 0%</span>
-          <span id="hero-eva-info">NÉ: 0%</span>
-        </div>
-      </div>
-
-      <div class="sprite-wrapper" id="hero-sprite">
-        <!-- SVG Nữ Anh Hùng Giáp Bạc & Kiếm Ánh Sáng -->
-        <svg viewBox="0 0 240 240" width="100%" height="100%">
-          <defs>
-            <linearGradient id="capeGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#dc2626"/>
-              <stop offset="100%" stop-color="#7f1d1d"/>
-            </linearGradient>
-            <linearGradient id="armorGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f8fafc"/>
-              <stop offset="50%" stop-color="#94a3b8"/>
-              <stop offset="100%" stop-color="#475569"/>
-            </linearGradient>
-            <linearGradient id="swordGlow" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stop-color="#0284c7"/>
-              <stop offset="50%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#fef08a"/>
-            </linearGradient>
-          </defs>
-          <!-- Áo choàng tung bay -->
-          <path d="M85,95 Q35,130 25,195 Q70,185 105,195 L115,105 Z" fill="url(#capeGrad)"/>
-          <!-- Tóc dài tung bay -->
-          <path d="M95,52 Q55,65 50,115 Q75,105 95,88 Z" fill="#1e1b4b"/>
-          <!-- Chân & Giáp chân -->
-          <rect x="92" y="155" width="16" height="55" rx="6" fill="#334155"/>
-          <rect x="118" y="155" width="16" height="55" rx="6" fill="#1e293b"/>
-          <path d="M90,185 L110,185 L108,215 L88,215 Z" fill="url(#armorGrad)"/>
-          <path d="M116,185 L136,185 L138,215 L118,215 Z" fill="url(#armorGrad)"/>
-          <!-- Thân giáp -->
-          <path d="M86,95 L138,95 L132,160 L92,160 Z" fill="url(#armorGrad)" stroke="#facc15" stroke-width="2"/>
-          <!-- Biểu tượng JS trên ngực giáp -->
-          <circle cx="112" cy="122" r="11" fill="#facc15"/>
-          <text x="112" y="126" font-size="11" font-weight="900" text-anchor="middle" fill="#0f172a">JS</text>
-          <!-- Đầu & Khuôn mặt -->
-          <circle cx="112" cy="68" r="22" fill="#fed7aa"/>
-          <!-- Mái tóc trước & Vương miện chiến binh -->
-          <path d="M90,64 Q112,38 134,64 Q122,52 112,56 Q100,52 90,64 Z" fill="#1e1b4b"/>
-          <path d="M92,54 L112,44 L132,54 L126,60 L112,53 L98,60 Z" fill="#facc15"/>
-          <!-- Mắt quyết tâm -->
-          <circle cx="120" cy="68" r="2.8" fill="#0f172a"/>
-          <circle cx="121" cy="67" r="1" fill="#fff"/>
-          <!-- Khiên năng lượng tay trái -->
-          <ellipse cx="84" cy="130" rx="16" ry="28" fill="rgba(56, 189, 248, 0.35)" stroke="#38bdf8" stroke-width="3"/>
-          <!-- Cánh tay phải & Thanh Đại Kiếm -->
-          <path d="M134,102 L158,125 L148,135 L128,115 Z" fill="url(#armorGrad)"/>
-          <!-- Lưỡi kiếm phát sáng -->
-          <polygon points="150,124 222,36 228,42 158,132" fill="url(#swordGlow)" stroke="#ffffff" stroke-width="1.5"/>
-          <!-- Chuôi kiếm -->
-          <line x1="142" y1="118" x2="164" y2="138" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>
-          <line x1="140" y1="140" x2="153" y2="127" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Quái Vật Rồng Già (Vector Art sống động) -->
-    <div class="fighter-box" id="dragon-box">
-      <div class="hp-card">
-        <div class="hp-header">
-          <span style="color:#f87171;">🐉 RỒNG GIÀ</span>
-          <span id="dragon-hp-text">600 / 600</span>
-        </div>
-        <div class="hp-track">
-          <div class="hp-fill hp-dragon" id="dragon-hp-bar"></div>
-        </div>
-        <div class="sub-stats">
-          <span>ATK: 100</span>
-          <span>CRIT: 80%</span>
-          <span>NÉ: 15%</span>
-        </div>
-      </div>
-
-      <div class="sprite-wrapper dragon-wrapper" id="dragon-sprite">
-        <!-- SVG Rồng Già Lửa Đỏ -->
-        <svg viewBox="0 0 280 250" width="100%" height="100%">
-          <defs>
-            <linearGradient id="dragonScale" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ef4444"/>
-              <stop offset="55%" stop-color="#991b1b"/>
-              <stop offset="100%" stop-color="#450a0a"/>
-            </linearGradient>
-            <linearGradient id="wingMembrane" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f97316"/>
-              <stop offset="100%" stop-color="#7c2d12"/>
-            </linearGradient>
-          </defs>
-          <!-- Cánh Rồng khổng lồ phía sau -->
-          <path d="M145,95 Q210,15 265,45 Q245,95 255,130 Q215,115 195,140 Q175,120 150,130 Z" fill="url(#wingMembrane)" stroke="#450a0a" stroke-width="3"/>
-          <!-- Đuôi Rồng uốn lượn -->
-          <path d="M180,185 Q245,195 265,150 Q250,215 175,210 Z" fill="url(#dragonScale)"/>
-          <polygon points="265,150 276,138 258,144" fill="#facc15"/>
-          <!-- Thân & Bụng Rồng -->
-          <ellipse cx="155" cy="155" rx="48" ry="55" fill="url(#dragonScale)"/>
-          <path d="M115,125 Q105,165 130,200 L152,195 Q135,160 142,125 Z" fill="#fed7aa" opacity="0.85"/>
-          <!-- Chân Rồng -->
-          <path d="M130,190 L115,228 L138,228 L148,195 Z" fill="#7f1d1d"/>
-          <path d="M165,190 L158,228 L182,228 L185,195 Z" fill="#450a0a"/>
-          <!-- Cổ & Đầu Rồng hướng sang trái -->
-          <path d="M135,115 Q105,85 95,65 L128,60 Q145,85 162,112 Z" fill="url(#dragonScale)"/>
-          <!-- Sừng Rồng -->
-          <path d="M112,55 L145,25 L128,62 Z" fill="#fde047"/>
-          <path d="M100,58 L125,32 L114,64 Z" fill="#eab308"/>
-          <!-- Hàm trên & Hàm dưới -->
-          <path d="M42,72 Q75,52 118,58 L112,80 L48,82 Z" fill="url(#dragonScale)"/>
-          <path d="M52,92 L110,84 L108,100 L56,102 Z" fill="#7f1d1d"/>
-          <!-- Răng nanh sắc nhọn -->
-          <polygon points="55,82 60,91 65,82" fill="#fff"/>
-          <polygon points="72,82 77,91 82,82" fill="#fff"/>
-          <polygon points="62,92 67,84 72,92" fill="#fff"/>
-          <!-- Ngọn lửa rực cháy trong họng -->
-          <circle cx="44" cy="86" r="11" fill="#f97316" opacity="0.85"/>
-          <circle cx="40" cy="86" r="6" fill="#fef08a"/>
-          <!-- Mắt Rồng rực lửa -->
-          <polygon points="82,66 96,62 93,72" fill="#facc15"/>
-          <circle cx="89" cy="67" r="2.2" fill="#000"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="arena-floor"></div>
-  </div>
-
-  <!-- Khu vực điều khiển & Nhật ký chiến đấu -->
-  <div class="bottom-panel">
-    <div class="control-box">
-      <button class="btn-action btn-next" id="btn-step" onclick="executeTurn()">⚔️ ĐÁNH LƯỢT TIẾP THEO</button>
-      <button class="btn-action btn-auto" id="btn-auto" onclick="toggleAutoPlay()">⚡ TỰ ĐỘNG CHIẾN ĐẤU</button>
-      <button class="btn-action btn-sound" id="btn-sound" onclick="toggleSound()">🔊 Âm thanh: BẬT</button>
-    </div>
-
-    <div class="log-box">
-      <div class="log-title">📜 Nhật ký chiến đấu trực tiếp (Logic gốc anhhung.js)</div>
-      <div class="battle-log" id="battle-log"></div>
+    <div class="hud-stats">
+      <div class="pill lvl" id="pill-lvl">LV <span id="hud-lvl">1</span></div>
+      <div class="pill" id="pill-xp">✨ XP: <span id="hud-xp">0</span></div>
+      <div class="pill" id="pill-sp">🌟 SP: <span id="hud-sp">5</span></div>
+      <div class="pill" id="pill-str">💪 STR: <span id="hud-str">0</span></div>
+      <div class="pill" id="pill-agi">⚡ AGI: <span id="hud-agi">0</span></div>
+      <div class="pill" id="pill-int">🧠 INT: <span id="hud-int">0</span></div>
     </div>
   </div>
 
-  <!-- Hộp thoại kết thúc trận chiến -->
-  <div class="result-overlay" id="result-overlay">
-    <div class="result-modal" id="result-modal">
+  <!-- GIAI ĐOẠN 1: HÀNH TRÌNH LÊN CẤP TỪ LV1 -> LV5 -->
+  <div class="journey-card" id="journey-screen">
+    <div class="stepper">
+      <div class="step-dot active" id="st-1"><div class="step-circle">1</div><span>Khởi Đầu</span></div>
+      <div class="step-dot" id="st-2"><div class="step-circle">2</div><span>Cấp 2</span></div>
+      <div class="step-dot" id="st-3"><div class="step-circle">3</div><span>Cấp 3</span></div>
+      <div class="step-dot" id="st-4"><div class="step-circle">4</div><span>Trí Nhớ</span></div>
+      <div class="step-dot" id="st-5"><div class="step-circle">5</div><span>Phân Cấp</span></div>
+      <div class="step-dot" id="st-6"><div class="step-circle">⚔️</div><span>Sẵn Sàng</span></div>
+    </div>
+
+    <div class="journey-stage" id="journey-content">
+      <!-- Nội dung từng bước lên cấp sẽ được JS dựng tại đây -->
+    </div>
+  </div>
+
+  <!-- GIAI ĐOẠN 2: ĐẤU TRƯỜNG ANH HÙNG VS RỒNG GIÀ -->
+  <div id="battle-screen">
+    <div class="arena" id="arena">
+      <canvas id="fx-canvas"></canvas>
+      <div class="slash-vfx" id="slash-vfx"></div>
+      <div class="fireball-vfx" id="fire-vfx"></div>
+
+      <!-- ANH HÙNG -->
+      <div class="fighter-col">
+        <div class="hp-card">
+          <div class="hp-top">
+            <span style="color:#34d399;" id="arena-hero-label">🛡️ ANH HÙNG</span>
+            <span id="hero-hp-txt">105 / 105</span>
+          </div>
+          <div class="hp-track">
+            <div class="hp-fill hp-hero" id="hero-hp-bar"></div>
+          </div>
+          <div class="sub-meta">
+            <span id="meta-str">ATK: 0</span>
+            <span id="meta-crit">CRIT: 0%</span>
+            <span id="meta-agi">NÉ: 0%</span>
+          </div>
+        </div>
+
+        <div class="sprite-box" id="hero-sprite">
+          <!-- SVG Nữ Anh Hùng Giáp Bạc & Vũ khí theo phân cấp -->
+          <svg viewBox="0 0 240 240" width="100%" height="100%">
+            <defs>
+              <linearGradient id="capeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#dc2626"/>
+                <stop offset="100%" stop-color="#7f1d1d"/>
+              </linearGradient>
+              <linearGradient id="armorGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="50%" stop-color="#94a3b8"/>
+                <stop offset="100%" stop-color="#475569"/>
+              </linearGradient>
+              <linearGradient id="swordGlow" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0284c7"/>
+                <stop offset="50%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#fef08a"/>
+              </linearGradient>
+            </defs>
+            <!-- Hào quang chân nhân vật -->
+            <ellipse cx="115" cy="216" rx="58" ry="12" fill="rgba(56, 189, 248, 0.28)"/>
+            <!-- Áo choàng tung bay -->
+            <path d="M85,95 Q32,130 22,198 Q70,186 106,196 L115,105 Z" fill="url(#capeGrad)"/>
+            <!-- Tóc dài -->
+            <path d="M95,52 Q52,65 46,118 Q74,106 95,88 Z" fill="#1e1b4b"/>
+            <!-- Chân & Giáp -->
+            <rect x="92" y="155" width="16" height="55" rx="6" fill="#334155"/>
+            <rect x="118" y="155" width="16" height="55" rx="6" fill="#1e293b"/>
+            <path d="M90,185 L110,185 L108,216 L88,216 Z" fill="url(#armorGrad)"/>
+            <path d="M116,185 L136,185 L138,216 L118,216 Z" fill="url(#armorGrad)"/>
+            <!-- Thân giáp -->
+            <path d="M86,95 L138,95 L132,160 L92,160 Z" fill="url(#armorGrad)" stroke="#facc15" stroke-width="2.2"/>
+            <circle cx="112" cy="122" r="12" fill="#facc15"/>
+            <text x="112" y="126" font-size="11" font-weight="900" text-anchor="middle" fill="#0f172a">JS</text>
+            <!-- Đầu & Vương miện -->
+            <circle cx="112" cy="68" r="22" fill="#fed7aa"/>
+            <path d="M90,64 Q112,38 134,64 Q122,52 112,56 Q100,52 90,64 Z" fill="#1e1b4b"/>
+            <path d="M92,54 L112,43 L132,54 L126,60 L112,53 L98,60 Z" fill="#facc15"/>
+            <circle cx="120" cy="68" r="2.8" fill="#0f172a"/>
+            <circle cx="121" cy="67" r="1" fill="#fff"/>
+            <!-- Khiên năng lượng -->
+            <ellipse cx="83" cy="130" rx="17" ry="29" fill="rgba(56, 189, 248, 0.35)" stroke="#38bdf8" stroke-width="3"/>
+            <!-- Cánh tay & Thanh Đại Kiếm Ánh Sáng -->
+            <path d="M134,102 L158,125 L148,135 L128,115 Z" fill="url(#armorGrad)"/>
+            <polygon id="hero-blade" points="150,124 226,32 232,39 158,132" fill="url(#swordGlow)" stroke="#ffffff" stroke-width="1.5"/>
+            <line x1="142" y1="118" x2="164" y2="138" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>
+            <line x1="140" y1="140" x2="153" y2="127" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- RỒNG GIÀ -->
+      <div class="fighter-col">
+        <div class="hp-card">
+          <div class="hp-top">
+            <span style="color:#f87171;">🐉 RỒNG GIÀ</span>
+            <span id="dragon-hp-txt">600 / 600</span>
+          </div>
+          <div class="hp-track">
+            <div class="hp-fill hp-dragon" id="dragon-hp-bar"></div>
+          </div>
+          <div class="sub-meta">
+            <span>ATK: 100</span>
+            <span>CRIT: 80%</span>
+            <span>NÉ: 15%</span>
+          </div>
+        </div>
+
+        <div class="sprite-box dragon-box" id="dragon-sprite">
+          <!-- SVG Rồng Già Lửa Đỏ -->
+          <svg viewBox="0 0 280 250" width="100%" height="100%">
+            <defs>
+              <linearGradient id="dragonScale" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ef4444"/>
+                <stop offset="55%" stop-color="#991b1b"/>
+                <stop offset="100%" stop-color="#450a0a"/>
+              </linearGradient>
+              <linearGradient id="wingMembrane" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#7c2d12"/>
+              </linearGradient>
+            </defs>
+            <!-- Bóng lửa dưới chân rồng -->
+            <ellipse cx="155" cy="228" rx="75" ry="14" fill="rgba(239, 68, 68, 0.28)"/>
+            <!-- Cánh Rồng -->
+            <path d="M145,95 Q212,12 268,42 Q248,95 258,132 Q218,116 196,142 Q176,120 150,130 Z" fill="url(#wingMembrane)" stroke="#450a0a" stroke-width="3"/>
+            <!-- Đuôi -->
+            <path d="M180,185 Q245,195 268,148 Q252,216 175,212 Z" fill="url(#dragonScale)"/>
+            <polygon points="268,148 279,136 260,143" fill="#facc15"/>
+            <!-- Thân -->
+            <ellipse cx="155" cy="155" rx="49" ry="56" fill="url(#dragonScale)"/>
+            <path d="M115,125 Q105,165 130,200 L152,195 Q135,160 142,125 Z" fill="#fed7aa" opacity="0.88"/>
+            <!-- Chân -->
+            <path d="M130,190 L115,228 L138,228 L148,195 Z" fill="#7f1d1d"/>
+            <path d="M165,190 L158,228 L182,228 L185,195 Z" fill="#450a0a"/>
+            <!-- Cổ & Đầu -->
+            <path d="M135,115 Q105,85 95,65 L128,60 Q145,85 162,112 Z" fill="url(#dragonScale)"/>
+            <path d="M112,55 L146,24 L128,62 Z" fill="#fde047"/>
+            <path d="M100,58 L125,32 L114,64 Z" fill="#eab308"/>
+            <path d="M40,72 Q75,52 118,58 L112,80 L48,82 Z" fill="url(#dragonScale)"/>
+            <path d="M52,92 L110,84 L108,100 L56,102 Z" fill="#7f1d1d"/>
+            <!-- Răng nanh -->
+            <polygon points="55,82 60,91 65,82" fill="#fff"/>
+            <polygon points="72,82 77,91 82,82" fill="#fff"/>
+            <polygon points="62,92 67,84 72,92" fill="#fff"/>
+            <!-- Lửa trong họng -->
+            <circle cx="43" cy="86" r="12" fill="#f97316" opacity="0.9"/>
+            <circle cx="39" cy="86" r="6.5" fill="#fef08a"/>
+            <!-- Mắt Rồng -->
+            <polygon points="82,66 96,62 93,72" fill="#facc15"/>
+            <circle cx="89" cy="67" r="2.2" fill="#000"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="arena-floor"></div>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="panel-card">
+        <button class="btn-ctrl btn-attack" id="btn-step" onclick="executeTurn()">⚔️ TẤN CÔNG (ĐÁNH LƯỢT TIẾP)</button>
+        <button class="btn-ctrl btn-auto" id="btn-auto" onclick="toggleAutoPlay()">⚡ TỰ ĐỘNG CHIẾN ĐẤU</button>
+        <button class="btn-ctrl btn-sound" id="btn-sound" onclick="toggleSound()">🔊 Âm thanh: BẬT</button>
+      </div>
+      <div class="panel-card">
+        <div class="log-heading">📜 Nhật ký chiến đấu (Logic gốc anhhung.js)</div>
+        <div class="battle-log" id="battle-log"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HỘP THOẠI KẾT QUẢ -->
+  <div class="modal-bg" id="result-overlay">
+    <div class="modal-box" id="result-modal">
       <h2 id="result-title">CHIẾN THẮNG!</h2>
       <p id="result-desc"></p>
-      <button class="btn-replay" onclick="location.reload()">🔄 Chơi Lại Từ Đầu</button>
+      <button class="btn-primary" onclick="location.reload()">🔄 Chơi Lại Từ Đầu</button>
     </div>
   </div>
 
 <script>
 // =========================================================================
-// BỘ TẠO ÂM THANH CHIẾN ĐẤU BẰNG WEB AUDIO API (KHÔNG CẦN FILE MP3 NGOÀI)
+// 1. HỆ THỐNG ÂM THANH TỔNG HỢP BẰNG WEB AUDIO API (CHẠY OFFLINE 100%)
 // =========================================================================
 const AudioEngine = {
   ctx: null,
   enabled: true,
   init() {
     if (!this.ctx) {
-      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
     }
-    if (this.ctx.state === 'suspended') {
+    if (this.ctx && this.ctx.state === "suspended") {
       this.ctx.resume();
     }
   },
-  playSlash(isCrit = false) {
+  playLevelUp() {
     if (!this.enabled) return;
     this.init();
+    if (!this.ctx) return;
+    const notes = [440, 554.37, 659.25, 880];
+    notes.forEach((f, i) => {
+      const t = this.ctx.currentTime + i * 0.09;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.26, t);
+      g.gain.exponentialRampToValueAtTime(0.01, t + 0.32);
+      osc.connect(g);
+      g.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.34);
+    });
+  },
+  playSlash(isCrit) {
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
     const now = this.ctx.currentTime;
-    // Tiếng chém gió kim loại
     const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = isCrit ? 'sawtooth' : 'triangle';
-    osc.frequency.setValueAtTime(isCrit ? 920 : 620, now);
-    osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
-
-    gain.gain.setValueAtTime(0.35, now);
-    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
-
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
+    const g = this.ctx.createGain();
+    osc.type = isCrit ? "sawtooth" : "triangle";
+    osc.frequency.setValueAtTime(isCrit ? 980 : 640, now);
+    osc.frequency.exponentialRampToValueAtTime(100, now + 0.24);
+    g.gain.setValueAtTime(0.35, now);
+    g.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+    osc.connect(g);
+    g.connect(this.ctx.destination);
     osc.start(now);
-    osc.stop(now + 0.28);
+    osc.stop(now + 0.27);
 
     if (isCrit) {
-      // Tiếng nổ chí mạng bổ sung
       const osc2 = this.ctx.createOscillator();
-      const gain2 = this.ctx.createGain();
-      osc2.type = 'square';
-      osc2.frequency.setValueAtTime(180, now);
-      osc2.frequency.exponentialRampToValueAtTime(40, now + 0.4);
-      gain2.gain.setValueAtTime(0.4, now);
-      gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.42);
-      osc2.connect(gain2);
-      gain2.connect(this.ctx.destination);
+      const g2 = this.ctx.createGain();
+      osc2.type = "square";
+      osc2.frequency.setValueAtTime(190, now);
+      osc2.frequency.exponentialRampToValueAtTime(38, now + 0.38);
+      g2.gain.setValueAtTime(0.4, now);
+      g2.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+      osc2.connect(g2);
+      g2.connect(this.ctx.destination);
       osc2.start(now);
       osc2.stop(now + 0.42);
     }
   },
-  playFireball(isCrit = false) {
+  playFireball(isCrit) {
     if (!this.enabled) return;
     this.init();
+    if (!this.ctx) return;
     const now = this.ctx.currentTime;
-    // Tiếng gầm và phun lửa rồng
-    const bufferSize = this.ctx.sampleRate * 0.45;
-    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = Math.random() * 2 - 1;
-    }
-    const noise = this.ctx.createBufferSource();
-    noise.buffer = buffer;
+    const len = Math.floor(this.ctx.sampleRate * 0.45);
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
 
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(isCrit ? 1200 : 750, now);
-    filter.frequency.exponentialRampToValueAtTime(140, now + 0.45);
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    const filt = this.ctx.createBiquadFilter();
+    filt.type = "lowpass";
+    filt.frequency.setValueAtTime(isCrit ? 1300 : 760, now);
+    filt.frequency.exponentialRampToValueAtTime(130, now + 0.44);
 
-    const gain = this.ctx.createGain();
-    gain.gain.setValueAtTime(isCrit ? 0.55 : 0.35, now);
-    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(isCrit ? 0.52 : 0.35, now);
+    g.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
 
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(this.ctx.destination);
-    noise.start(now);
+    src.connect(filt);
+    filt.connect(g);
+    g.connect(this.ctx.destination);
+    src.start(now);
   },
   playDodge() {
     if (!this.enabled) return;
     this.init();
+    if (!this.ctx) return;
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(300, now);
-    osc.frequency.exponentialRampToValueAtTime(750, now + 0.18);
-    gain.gain.setValueAtTime(0.2, now);
-    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
+    const g = this.ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(820, now + 0.17);
+    g.gain.setValueAtTime(0.22, now);
+    g.gain.exponentialRampToValueAtTime(0.01, now + 0.19);
+    osc.connect(g);
+    g.connect(this.ctx.destination);
     osc.start(now);
     osc.stop(now + 0.2);
   },
   playVictory() {
     if (!this.enabled) return;
     this.init();
-    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
-    notes.forEach((freq, idx) => {
-      const now = this.ctx.currentTime + idx * 0.14;
+    if (!this.ctx) return;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f, i) => {
+      const t = this.ctx.currentTime + i * 0.14;
       const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.3, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.45);
+      const g = this.ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.32, t);
+      g.gain.exponentialRampToValueAtTime(0.01, t + 0.45);
+      osc.connect(g);
+      g.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.46);
     });
   },
   playDefeat() {
     if (!this.enabled) return;
     this.init();
-    const notes = [311.13, 277.18, 246.94, 196.00];
-    notes.forEach((freq, idx) => {
-      const now = this.ctx.currentTime + idx * 0.22;
+    if (!this.ctx) return;
+    const notes = [311.13, 277.18, 246.94, 185.0];
+    notes.forEach((f, i) => {
+      const t = this.ctx.currentTime + i * 0.22;
       const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.25, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.45);
+      const g = this.ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.24, t);
+      g.gain.exponentialRampToValueAtTime(0.01, t + 0.45);
+      osc.connect(g);
+      g.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.46);
     });
   }
 };
 
 function toggleSound() {
   AudioEngine.enabled = !AudioEngine.enabled;
-  document.getElementById('btn-sound').textContent = AudioEngine.enabled ? '🔊 Âm thanh: BẬT' : '🔇 Âm thanh: TẮT';
+  document.getElementById("btn-sound").textContent = AudioEngine.enabled ? "🔊 Âm thanh: BẬT" : "🔇 Âm thanh: TẮT";
 }
 
 // =========================================================================
-// GIỮ NGUYÊN LOGIC TÍNH TOÁN NHÂN VẬT TỪ FILE anhhung.js
-// (Đã xử lý các lỗi chính tả gốc như mssv / promt / intel để chạy mượt mà)
+// 2. HỆ THỐNG HIỆU ỨNG HẠT CANVAS (TIA LỬA, CHÍ MẠNG, TÀN LỬA)
 // =========================================================================
-var name = "Nguyễn Thị Thanh Vân";
+const particles = [];
+let fxCanvas = null;
+let fxCtx = null;
+
+function initCanvasFX() {
+  fxCanvas = document.getElementById("fx-canvas");
+  fxCtx = fxCanvas.getContext("2d");
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  requestAnimationFrame(tickParticles);
+}
+
+function resizeCanvas() {
+  if (!fxCanvas) return;
+  const rect = fxCanvas.parentElement.getBoundingClientRect();
+  fxCanvas.width = rect.width || 960;
+  fxCanvas.height = rect.height || 430;
+}
+
+function spawnBurst(side, colors, count) {
+  if (!fxCanvas) return;
+  const cx = side === "dragon" ? fxCanvas.width * 0.78 : fxCanvas.width * 0.22;
+  const cy = fxCanvas.height * 0.56;
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2.5 + Math.random() * 7.5;
+    particles.push({
+      x: cx,
+      y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 1.5,
+      size: 2.5 + Math.random() * 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 1.0,
+      decay: 0.022 + Math.random() * 0.025
+    });
+  }
+}
+
+function tickParticles() {
+  if (fxCtx && fxCanvas) {
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.18;
+      p.life -= p.decay;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      fxCtx.globalAlpha = p.life;
+      fxCtx.fillStyle = p.color;
+      fxCtx.beginPath();
+      fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      fxCtx.fill();
+    }
+    fxCtx.globalAlpha = 1;
+  }
+  requestAnimationFrame(tickParticles);
+}
+
+// =========================================================================
+// 3. BIẾN & CÔNG THỨC GỐC TỪ FILE anhhung.js (GIỮ NGUYÊN 100%)
+// =========================================================================
+var heroName = "Nguyễn Thị Thanh Vân";
 var MSSV = 88243020313;
 var mssv = MSSV;
-
 var level = 1;
 var xp = 0;
 var skillPoints = 5;
-level++;
-xp = 150 * (level - 1) + 200; // 350
-skillPoints = skillPoints + xp / 10; // 40
-
-var strength = 0.6 * skillPoints + 0.1 * xp; // 24 + 35 = 59
-var agility = 0.2 * skillPoints + 0.2 * xp;  // 8 + 70 = 78
-var intelligence = 0.2 * skillPoints + 10 * level; // 8 + 20 = 28
-
-xp = xp + 200; // 550
-
-var tenNhap = prompt("Nhập tên nhân vật của bạn: ", "Nguyễn Thị Thanh Vân");
-if (name == tenNhap) {
-  console.log("Chính xác! Bạn có trí nhớ rất tốt!, " + name + " – MSSV: " + mssv);
-  intelligence -= 5;
-} else {
-  console.log("Sai rồi! Bạn cần phải luyện trí nhớ nhiều hơn, " + name + " – MSSV: " + mssv);
-  intelligence += 5;
-}
-
-var luachon = prompt("Bạn có muốn chọn phân cấp nào?
-a: Chiến Binh | b: Sát Thủ | c: Thợ Săn", "a");
+var strength = 0;
+var agility = 0;
+var intelligence = 0;
+var intel = 0;
 var phancap = "";
-switch (luachon ? luachon.toLowerCase().trim() : "") {
-  case "a":
-    phancap = "Chiến Binh";
-    strength += 15;
-    agility += 10;
-    intelligence += 5;
-    break;
-  case "b":
-    phancap = "Sát Thủ";
-    strength += 15;
-    agility += 10;
-    intelligence += 5;
-    break;
-  case "c":
-    phancap = "Thợ Săn";
-    strength += 15;
-    agility += 15;
-    break;
-  default:
-    phancap = "Tập Sự";
-    break;
-}
-
-xp = xp + 700; // 1250
-level = 5; // Đảm bảo bạn sẽ ở cấp độ 5
-var health = level + 100; // 105
-var maxHeroHealth = health;
-var intel = intelligence; // Đồng bộ biến intel trong logic chiến đấu gốc
+var health = 105;
+var maxHeroHealth = 105;
 
 // Chỉ số Rồng Già (giữ nguyên 100%)
 var dragonHealth = 600;
@@ -829,229 +1055,442 @@ var dragonAgi = 15;
 var dragonInt = 80;
 var gameContinue = true;
 
-// Cập nhật giao diện thông tin khởi đầu
-document.getElementById('ui-hero-title').textContent = `⚔️ ${name} — Anh Hùng JS`;
-document.getElementById('ui-hero-sub').textContent = `MSSV: ${MSSV} • Cấp độ: ${level} • XP: ${xp}`;
-document.getElementById('ui-class-badge').textContent = `Phân cấp: ${phancap}`;
-document.getElementById('ui-str').textContent = strength;
-document.getElementById('ui-agi').textContent = agility;
-document.getElementById('ui-int').textContent = intel;
+// Cập nhật thanh HUD trên cùng kèm hiệu ứng chớp sáng
+function syncHUD(flashIds) {
+  document.getElementById("hud-lvl").textContent = level;
+  document.getElementById("hud-xp").textContent = xp;
+  document.getElementById("hud-sp").textContent = skillPoints;
+  document.getElementById("hud-str").textContent = strength;
+  document.getElementById("hud-agi").textContent = agility;
+  document.getElementById("hud-int").textContent = intelligence;
+  document.getElementById("hud-class").textContent = phancap || "Tân Thủ";
 
-document.getElementById('hero-atk-info').textContent = `ATK: ${strength}`;
-document.getElementById('hero-crit-info').textContent = `CRIT: ${intel}%`;
-document.getElementById('hero-eva-info').textContent = `NÉ: ${agility}%`;
+  if (flashIds && flashIds.length) {
+    flashIds.forEach(function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("flash");
+      void el.offsetWidth;
+      el.classList.add("flash");
+      setTimeout(function() { el.classList.remove("flash"); }, 500);
+    });
+  }
+}
+
+function setStepper(stepNum) {
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById("st-" + i);
+    el.classList.remove("active", "done");
+    if (i < stepNum) el.classList.add("done");
+    if (i === stepNum) el.classList.add("active");
+  }
+}
 
 // =========================================================================
-// HỆ THỐNG DIỄN HOẠT CHIẾN ĐẤU THEO TỪNG LƯỢT (MÔ PHỎNG VÒNG LẶP WHILE GỐC)
+// 4. LUỒNG LÊN CẤP TƯƠNG TÁC TRỰC QUAN (CẤP 1 -> CẤP 5)
+// =========================================================================
+function renderStep1() {
+  setStepper(1);
+  syncHUD([]);
+  document.getElementById("journey-content").innerHTML =
+    '<div class="stage-title">🌟 Khởi Đầu Hành Trình Anh Hùng JS</div>' +
+    '<div class="story-box">' +
+      'Tôi tên là <b>' + heroName + '</b> - MSSV: <b>' + MSSV + '</b> sẽ quyết tâm trở thành 1 anh hùng JS!<br>' +
+      'Khởi đầu với <b>Cấp độ ' + level + '</b>, <b>XP: ' + xp + '</b> và <b>Skill Points: ' + skillPoints + '</b>.' +
+    '</div>' +
+    '<button class="btn-primary" onclick="goStep2()">⬆️ Bắt Đầu Luyện Tập & Lên Cấp 2</button>';
+}
+
+function goStep2() {
+  AudioEngine.playLevelUp();
+  // Logic gốc anhhung.js:
+  level++;
+  xp = 150 * (level - 1) + 200; // 350
+  skillPoints = skillPoints + xp / 10; // 40
+
+  setStepper(2);
+  syncHUD(["pill-lvl", "pill-xp", "pill-sp"]);
+
+  document.getElementById("journey-content").innerHTML =
+    '<div class="stage-title">⚡ LEVEL UP! Đạt Cấp Độ ' + level + '</div>' +
+    '<div class="story-box">' +
+      '<b>' + heroName + '</b> sẽ là Anh Hùng Javascript – XP: <b>' + xp + '</b> – Skill Points: <b>' + skillPoints + '</b>.<br>' +
+      'Cấp độ hiện tại của bạn là <b>' + level + '</b> – XP: <b>' + xp + '</b> – Skill Points: <b>' + skillPoints + '</b>.' +
+    '</div>' +
+    '<div class="stat-grid">' +
+      '<div class="stat-card"><div class="label">Cấp Độ</div><div class="val">' + level + '</div></div>' +
+      '<div class="stat-card"><div class="label">Kinh Nghiệm (XP)</div><div class="val">' + xp + '</div></div>' +
+      '<div class="stat-card"><div class="label">Skill Points</div><div class="val">' + skillPoints + '</div></div>' +
+    '</div>' +
+    '<button class="btn-primary" onclick="goStep3()">🔥 Thức Tỉnh Chỉ Số & Lên Cấp 3</button>';
+}
+
+function goStep3() {
+  AudioEngine.playLevelUp();
+  // Logic gốc anhhung.js:
+  strength = 0.6 * skillPoints + 0.1 * xp; // 59
+  agility = 0.2 * skillPoints + 0.2 * xp;  // 78
+  intelligence = 0.2 * skillPoints + 10 * level; // 28
+  level = 3;
+  xp = xp + 200; // 550
+
+  setStepper(3);
+  syncHUD(["pill-lvl", "pill-xp", "pill-str", "pill-agi", "pill-int"]);
+
+  document.getElementById("journey-content").innerHTML =
+    '<div class="stage-title">🔥 LEVEL UP! Chúc Mừng Bạn Lên Cấp 3</div>' +
+    '<div class="story-box">' +
+      'Chỉ số sức mạnh của bạn là: <b>' + strength + '</b> – Chỉ số nhanh nhẹn: <b>' + agility + '</b> – Chỉ số trí tuệ: <b>' + intelligence + '</b>.<br>' +
+      'Nhận thưởng thêm <b>+200 XP</b> (Tổng XP: <b>' + xp + '</b>).' +
+    '</div>' +
+    '<div class="stat-grid">' +
+      '<div class="stat-card"><div class="label">💪 Sức Mạnh</div><div class="val">' + strength + '</div></div>' +
+      '<div class="stat-card"><div class="label">⚡ Nhanh Nhẹn</div><div class="val">' + agility + '</div></div>' +
+      '<div class="stat-card"><div class="label">🧠 Trí Tuệ</div><div class="val">' + intelligence + '</div></div>' +
+    '</div>' +
+    '<button class="btn-primary" onclick="goStep4()">🧠 Bước Vào Thử Thách Trí Nhớ</button>';
+}
+
+function goStep4() {
+  setStepper(4);
+  document.getElementById("journey-content").innerHTML =
+    '<div class="stage-title">🧠 Thử Thách Trí Nhớ Anh Hùng</div>' +
+    '<div class="story-box">' +
+      'Hãy nhập chính xác tên nhân vật của bạn để kiểm tra trí nhớ:<br>' +
+      '<small style="color:#94a3b8;">(Gợi ý theo code gốc: <b>' + heroName + '</b> — Đúng sẽ trừ 5 Trí Tuệ, Sai sẽ cộng 5 Trí Tuệ)</small>' +
+    '</div>' +
+    '<div class="input-row">' +
+      '<input type="text" id="input-hero-name" class="hero-input" value="' + heroName + '" placeholder="Nhập tên nhân vật của bạn..." />' +
+      '<button class="btn-primary" onclick="submitMemoryCheck()">✔️ Xác Nhận</button>' +
+    '</div>';
+}
+
+function submitMemoryCheck() {
+  const tenNhap = document.getElementById("input-hero-name").value;
+  let feedback = "";
+  // Logic gốc anhhung.js:
+  if (heroName == tenNhap) {
+    feedback = "Chính xác! Bạn có trí nhớ rất tốt!, " + heroName + " – MSSV: " + mssv + " (Trí tuệ -5)";
+    console.log("Chính xác! Bạn có trí nhớ rất tốt!, " + heroName + " – MSSV: " + mssv);
+    intelligence -= 5;
+  } else {
+    feedback = "Sai rồi! Bạn cần phải luyện trí nhớ nhiều hơn, " + heroName + " – MSSV: " + mssv + " (Trí tuệ +5)";
+    console.log("Sai rồi! Bạn cần phải luyện trí nhớ nhiều hơn, " + heroName + " – MSSV: " + mssv);
+    intelligence += 5;
+  }
+
+  AudioEngine.playLevelUp();
+  syncHUD(["pill-int"]);
+  renderStep5(feedback);
+}
+
+function renderStep5(memoryFeedback) {
+  setStepper(5);
+  document.getElementById("journey-content").innerHTML =
+    '<div class="stage-title">🛡️ Chọn Phân Cấp & Lên Cấp 4</div>' +
+    '<div class="story-box">' +
+      '<b>Kết quả thử thách:</b> ' + memoryFeedback + '<br>' +
+      'Hãy chọn con đường chiến đấu của bạn để thăng tiến lên <b>Cấp 4</b>:' +
+    '</div>' +
+    '<div class="class-grid">' +
+      '<div class="class-card" onclick="selectClass(\'a\')">' +
+        '<div class="class-icon">⚔️</div>' +
+        '<div class="class-name">a: Chiến Binh</div>' +
+        '<div class="class-bonus">💪 Sức mạnh +15<br>⚡ Nhanh nhẹn +10<br>🧠 Trí tuệ +5</div>' +
+      '</div>' +
+      '<div class="class-card" onclick="selectClass(\'b\')">' +
+        '<div class="class-icon">🗡️</div>' +
+        '<div class="class-name">b: Sát Thủ</div>' +
+        '<div class="class-bonus">💪 Sức mạnh +15<br>⚡ Nhanh nhẹn +10<br>🧠 Trí tuệ +5</div>' +
+      '</div>' +
+      '<div class="class-card" onclick="selectClass(\'c\')">' +
+        '<div class="class-icon">🏹</div>' +
+        '<div class="class-name">c: Thợ Săn</div>' +
+        '<div class="class-bonus">💪 Sức mạnh +15<br>⚡ Nhanh nhẹn +15<br>🧠 Trí tuệ +0</div>' +
+      '</div>' +
+    '</div>';
+}
+
+function selectClass(luachon) {
+  // Logic switch gốc anhhung.js:
+  switch (luachon) {
+    case "a":
+      phancap = "Chiến Binh";
+      strength += 15;
+      agility += 10;
+      intelligence += 5;
+      break;
+    case "b":
+      phancap = "Sát Thủ";
+      strength += 15;
+      agility += 10;
+      intelligence += 5;
+      break;
+    case "c":
+      phancap = "Thợ Săn";
+      strength += 15;
+      agility += 15;
+      break;
+  }
+
+  xp = xp + 700; // 1250
+  level = 5; // Đảm bảo bạn sẽ ở cấp độ 5 trước khi vào trận chiến
+  health = level + 100; // 105
+  maxHeroHealth = health;
+  intel = intelligence; // Biến intel dùng cho chí mạng trong logic chiến đấu gốc
+
+  console.log("Sức mạnh:", strength);
+  console.log("Nhanh nhẹn:", agility);
+  console.log("Trí tuệ (intel):", intel);
+
+  AudioEngine.playLevelUp();
+  setStepper(6);
+  syncHUD(["pill-lvl", "pill-xp", "pill-str", "pill-agi", "pill-int"]);
+
+  // Đổi màu lưỡi kiếm theo phân cấp cho đẹp mắt
+  const blade = document.getElementById("hero-blade");
+  if (luachon === "b") blade.setAttribute("stroke", "#e879f9");
+  if (luachon === "c") blade.setAttribute("stroke", "#4ade80");
+
+  document.getElementById("journey-content").innerHTML =
+    '<div class="stage-title">🏆 LEVEL UP! Cấp 4 (' + phancap + ') ➔ Đạt Cấp 5 Sẵn Sàng Chiến Đấu!</div>' +
+    '<div class="story-box">' +
+      'Chúc mừng bạn đã thăng cấp <b>' + phancap + '</b> (+700 XP) và đạt <b>Cấp độ 5</b> để bước vào trận tử chiến với <b>Rồng Già</b>!<br>' +
+      '<span style="color:#fca5a5;"><b>🐉 Thông tin đối thủ - Rồng Già:</b> Chậm chạp và yếu ớt hơn so với đồng loại, nhưng vẫn rất nguy hiểm với khả năng phun lửa gây sát thương chí mạng cực cao (HP: 600 | ATK: 100 | NÉ: 15% | CRIT: 80%).</span>' +
+    '</div>' +
+    '<div class="stat-grid">' +
+      '<div class="stat-card"><div class="label">❤️ Máu (HP)</div><div class="val" style="color:#34d399;">' + health + '</div></div>' +
+      '<div class="stat-card"><div class="label">💪 Sát Thương</div><div class="val">' + strength + '</div></div>' +
+      '<div class="stat-card"><div class="label">⚡ Né Đòn</div><div class="val">' + agility + '%</div></div>' +
+      '<div class="stat-card"><div class="label">💥 Chí Mạng</div><div class="val" style="color:#facc15;">' + intel + '%</div></div>' +
+    '</div>' +
+    '<button class="btn-primary" onclick="enterArena()">⚔️ TIẾN VÀO ĐẤU TRƯỜNG DIỆT RỒNG!</button>';
+}
+
+function enterArena() {
+  AudioEngine.playSlash(false);
+  document.getElementById("journey-screen").style.display = "none";
+  document.getElementById("battle-screen").style.display = "flex";
+
+  document.getElementById("arena-hero-label").textContent = "🛡️ " + phancap.toUpperCase();
+  document.getElementById("meta-str").textContent = "ATK: " + strength;
+  document.getElementById("meta-crit").textContent = "CRIT: " + intel + "%";
+  document.getElementById("meta-agi").textContent = "NÉ: " + agility + "%";
+  updateHPBars();
+  initCanvasFX();
+
+  appendLog("🔥 Trận chiến bắt đầu! " + heroName + " (" + phancap + " - LV5) đối đầu Rồng Già!", "l-hero");
+}
+
+// =========================================================================
+// 5. HỆ THỐNG CHIẾN ĐẤU (GIỮ NGUYÊN LOGIC VÒNG LẶP WHILE TRONG anhhung.js)
 // =========================================================================
 let turnCount = 0;
 let isAnimating = false;
 let autoTimer = null;
 
-function appendLog(text, type = '') {
-  const logBox = document.getElementById('battle-log');
-  const div = document.createElement('div');
-  div.className = `log-entry ${type}`;
-  div.textContent = text;
-  logBox.appendChild(div);
-  logBox.scrollTop = logBox.scrollHeight;
+function appendLog(msg, cls) {
+  const box = document.getElementById("battle-log");
+  const d = document.createElement("div");
+  d.className = "log-line " + (cls || "");
+  d.textContent = msg;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
 }
 
-function showFloatingText(targetSide, text, color) {
-  const arena = document.getElementById('arena');
-  const popup = document.createElement('div');
-  popup.className = 'damage-popup';
-  popup.textContent = text;
-  popup.style.color = color;
-  popup.style.bottom = '210px';
-  if (targetSide === 'dragon') {
-    popup.style.right = '140px';
-  } else {
-    popup.style.left = '140px';
-  }
-  arena.appendChild(popup);
-  setTimeout(() => popup.remove(), 1150);
+function showFloatingDmg(side, text, color) {
+  const arena = document.getElementById("arena");
+  const el = document.createElement("div");
+  el.className = "dmg-float";
+  el.textContent = text;
+  el.style.color = color;
+  el.style.bottom = "215px";
+  if (side === "dragon") el.style.right = "145px";
+  else el.style.left = "145px";
+  arena.appendChild(el);
+  setTimeout(function() { el.remove(); }, 1150);
 }
 
-function triggerScreenShake() {
-  const arena = document.getElementById('arena');
-  arena.classList.remove('shake');
+function shakeArena() {
+  const arena = document.getElementById("arena");
+  arena.classList.remove("shake");
   void arena.offsetWidth;
-  arena.classList.add('shake');
+  arena.classList.add("shake");
 }
 
 function updateHPBars() {
   const hPct = Math.max(0, (health / maxHeroHealth) * 100);
   const dPct = Math.max(0, (dragonHealth / maxDragonHealth) * 100);
-  document.getElementById('hero-hp-bar').style.width = hPct + '%';
-  document.getElementById('dragon-hp-bar').style.width = dPct + '%';
-  document.getElementById('hero-hp-text').textContent = `${Math.max(0, health)} / ${maxHeroHealth}`;
-  document.getElementById('dragon-hp-text').textContent = `${Math.max(0, dragonHealth)} / ${maxDragonHealth}`;
+  document.getElementById("hero-hp-bar").style.width = hPct + "%";
+  document.getElementById("dragon-hp-bar").style.width = dPct + "%";
+  document.getElementById("hero-hp-txt").textContent = Math.max(0, health) + " / " + maxHeroHealth;
+  document.getElementById("dragon-hp-txt").textContent = Math.max(0, dragonHealth) + " / " + maxDragonHealth;
 }
 
-function showEndModal(isWin, message) {
-  const overlay = document.getElementById('result-overlay');
-  const title = document.getElementById('result-title');
-  const desc = document.getElementById('result-desc');
-  const modal = document.getElementById('result-modal');
-
-  overlay.style.display = 'flex';
+function showResult(isWin, message) {
+  const overlay = document.getElementById("result-overlay");
+  const title = document.getElementById("result-title");
+  const desc = document.getElementById("result-desc");
+  const modal = document.getElementById("result-modal");
+  overlay.style.display = "flex";
   if (isWin) {
-    title.textContent = '🏆 CHIẾN THẮNG!!!';
-    title.style.color = '#34d399';
-    modal.style.borderColor = '#34d399';
+    title.textContent = "🏆 CHIẾN THẮNG!!!";
+    title.style.color = "#34d399";
+    modal.style.borderColor = "#34d399";
     AudioEngine.playVictory();
   } else {
-    title.textContent = '💀 THẤT BẠI!!!';
-    title.style.color = '#f87171';
-    modal.style.borderColor = '#f87171';
+    title.textContent = "💀 THẤT BẠI!!!";
+    title.style.color = "#f87171";
+    modal.style.borderColor = "#f87171";
     AudioEngine.playDefeat();
   }
   desc.textContent = message;
 }
-
-appendLog(`🔥 Trận chiến bắt đầu! ${name} (${phancap}) đối đầu với Rồng Già!`, 'log-hero');
 
 function executeTurn() {
   if (!gameContinue || isAnimating) return;
   isAnimating = true;
   turnCount++;
 
-  const heroSprite = document.getElementById('hero-sprite');
-  const dragonSprite = document.getElementById('dragon-sprite');
-  const slashVfx = document.getElementById('slash-vfx');
-  const fireVfx = document.getElementById('fire-vfx');
+  const heroSprite = document.getElementById("hero-sprite");
+  const dragonSprite = document.getElementById("dragon-sprite");
+  const slashVfx = document.getElementById("slash-vfx");
+  const fireVfx = document.getElementById("fire-vfx");
 
-  // --- PHA 1: ANH HÙNG TẤN CÔNG (GIỮ NGUYÊN CÔNG THỨC GỐC) ---
-  heroSprite.classList.remove('anim-hero-attack');
+  // --- PHA 1: ANH HÙNG TẤN CÔNG! ---
+  heroSprite.classList.remove("anim-hero-atk");
   void heroSprite.offsetWidth;
-  heroSprite.classList.add('anim-hero-attack');
+  heroSprite.classList.add("anim-hero-atk");
 
   var heroHit = Math.random() * 100 > dragonAgi;
-  setTimeout(() => {
+  setTimeout(function() {
     if (heroHit) {
       dragonHealth = dragonHealth - strength;
-      appendLog(`[Lượt ${turnCount}] TRẢM LONG! Bạn gây sát thương ${strength} điểm cho Rồng!`, 'log-hero');
-      
-      // Hiệu ứng chém
-      slashVfx.classList.remove('play-slash');
-      void slashVfx.offsetWidth;
-      slashVfx.classList.add('play-slash');
+      appendLog("[Lượt " + turnCount + "] TRẢM LONG! Bạn gây sát thương " + strength + " điểm cho Rồng!", "l-hero");
 
-      dragonSprite.classList.remove('anim-hit');
+      slashVfx.classList.remove("play-slash");
+      void slashVfx.offsetWidth;
+      slashVfx.classList.add("play-slash");
+
+      dragonSprite.classList.remove("anim-hit");
       void dragonSprite.offsetWidth;
-      dragonSprite.classList.add('anim-hit');
+      dragonSprite.classList.add("anim-hit");
 
       var heroCritical = Math.random() * 100 < intel;
       if (heroCritical) {
         dragonHealth = dragonHealth - strength * 2; // Double damage
-        appendLog(`⚡ CHÍ MẠNG! Bạn gây sát thương chí mạng thêm ${strength * 2} điểm cho Rồng!`, 'log-crit');
-        showFloatingText('dragon', `-${strength + strength * 2} CRIT!`, '#facc15');
+        appendLog("⚡ CHÍ MẠNG! Bạn gây sát thương chí mạng thêm " + (strength * 2) + " điểm cho Rồng!", "l-crit");
+        showFloatingDmg("dragon", "-" + (strength + strength * 2) + " CRIT!", "#facc15");
+        spawnBurst("dragon", ["#facc15", "#fef08a", "#38bdf8", "#ffffff"], 38);
         AudioEngine.playSlash(true);
-        triggerScreenShake();
+        shakeArena();
       } else {
-        showFloatingText('dragon', `-${strength}`, '#38bdf8');
+        showFloatingDmg("dragon", "-" + strength, "#38bdf8");
+        spawnBurst("dragon", ["#38bdf8", "#bae6fd", "#ffffff"], 20);
         AudioEngine.playSlash(false);
       }
       updateHPBars();
     } else {
-      appendLog(`[Lượt ${turnCount}] XÍ HỤT! Rồng đã lượn tránh được đòn tấn công của Bạn!`, 'log-miss');
-      dragonSprite.classList.remove('anim-dodge');
+      appendLog("[Lượt " + turnCount + "] XÍ HỤT! Rồng đã lượn tránh được đòn tấn công của Bạn!", "l-miss");
+      dragonSprite.classList.remove("anim-dodge");
       void dragonSprite.offsetWidth;
-      dragonSprite.classList.add('anim-dodge');
-      showFloatingText('dragon', 'NÉ ĐÒN!', '#cbd5e1');
+      dragonSprite.classList.add("anim-dodge");
+      showFloatingDmg("dragon", "NÉ ĐÒN!", "#cbd5e1");
       AudioEngine.playDodge();
     }
 
-    // --- PHA 2: KIỂM TRA RỒNG CHẾT HAY PHẢN CÔNG ---
-    setTimeout(() => {
+    // --- PHA 2: KIỂM TRA RỒNG CHẾT HAY RỒNG TẤN CÔNG ---
+    setTimeout(function() {
+      var dragonHit = Math.random() * 100 > agility;
       if (dragonHealth <= 0) {
         // Rồng lên bàn thờ
         gameContinue = false;
         isAnimating = false;
         stopAutoPlay();
-        document.getElementById('btn-step').disabled = true;
-        document.getElementById('btn-auto').disabled = true;
-        dragonSprite.style.opacity = '0.25';
-        dragonSprite.style.transform = 'rotate(90deg) translateY(40px)';
-        appendLog('🎉 CHIẾN THẮNG!!! Chúc mừng bạn đã chiến thắng!!!', 'log-win');
-        showEndModal(true, 'Chúc mừng bạn đã chiến thắng Rồng Già và chính thức trở thành Anh Hùng JavaScript!');
+        document.getElementById("btn-step").disabled = true;
+        document.getElementById("btn-auto").disabled = true;
+        dragonSprite.style.opacity = "0.2";
+        dragonSprite.style.transform = "rotate(90deg) translateY(45px)";
+        spawnBurst("dragon", ["#facc15", "#34d399", "#38bdf8", "#ffffff"], 55);
+        appendLog("🎉 CHIẾN THẮNG!!! Chúc mừng bạn đã chiến thắng!!!", "l-win");
+        showResult(true, "CHIẾN THẮNG!!! Chúc mừng " + heroName + " đã hạ gục Rồng Già và trở thành Anh Hùng JS!");
         return;
       }
 
-      // Rồng tấn công!
-      dragonSprite.classList.remove('anim-dragon-attack');
+      // Rồng lao lên phun lửa!
+      dragonSprite.classList.remove("anim-dragon-atk");
       void dragonSprite.offsetWidth;
-      dragonSprite.classList.add('anim-dragon-attack');
+      dragonSprite.classList.add("anim-dragon-atk");
 
-      var dragonHit = Math.random() * 100 > agility;
-      setTimeout(() => {
+      setTimeout(function() {
         if (dragonHit) {
           health = health - dragonStr;
-          appendLog(`🔥 HỎA CẦU! Rồng gây sát thương ${dragonStr} điểm cho Bạn!`, 'log-dragon');
+          appendLog("🔥 HỎA CẦU! Rồng gây sát thương " + dragonStr + " điểm cho Bạn!", "l-dragon");
 
-          fireVfx.classList.remove('play-fire');
+          fireVfx.classList.remove("play-fire");
           void fireVfx.offsetWidth;
-          fireVfx.classList.add('play-fire');
+          fireVfx.classList.add("play-fire");
 
-          heroSprite.classList.remove('anim-hit');
+          heroSprite.classList.remove("anim-hit");
           void heroSprite.offsetWidth;
-          heroSprite.classList.add('anim-hit');
+          heroSprite.classList.add("anim-hit");
 
           var dragonCritical = Math.random() * 100 < dragonInt;
           if (dragonCritical) {
             health = health - dragonStr * 2; // Double damage
-            appendLog(`💥 CHÍ MẠNG! Rồng gây sát thương chí mạng thêm ${dragonStr * 2} điểm cho Bạn!`, 'log-crit');
-            showFloatingText('hero', `-${dragonStr + dragonStr * 2} CRIT!`, '#ef4444');
+            appendLog("💥 CHÍ MẠNG! Rồng gây sát thương chí mạng thêm " + (dragonStr * 2) + " điểm cho Bạn!", "l-crit");
+            showFloatingDmg("hero", "-" + (dragonStr + dragonStr * 2) + " CRIT!", "#ef4444");
+            spawnBurst("hero", ["#ef4444", "#f97316", "#facc15", "#ffffff"], 42);
             AudioEngine.playFireball(true);
-            triggerScreenShake();
+            shakeArena();
           } else {
-            showFloatingText('hero', `-${dragonStr}`, '#f97316');
+            showFloatingDmg("hero", "-" + dragonStr, "#f97316");
+            spawnBurst("hero", ["#f97316", "#ef4444", "#fde047"], 24);
             AudioEngine.playFireball(false);
-            triggerScreenShake();
+            shakeArena();
           }
           updateHPBars();
         } else {
-          appendLog(`💨 XÍ HỤT! Bạn đã tránh được đòn tấn công từ Rồng!`, 'log-miss');
-          heroSprite.classList.remove('anim-dodge');
+          appendLog("💨 XÍ HỤT! Bạn đã tránh được đòn tấn công từ Rồng!", "l-miss");
+          heroSprite.classList.remove("anim-dodge");
           void heroSprite.offsetWidth;
-          heroSprite.classList.add('anim-dodge');
-          showFloatingText('hero', 'NÉ ĐÒN!', '#34d399');
+          heroSprite.classList.add("anim-dodge");
+          showFloatingDmg("hero", "NÉ ĐÒN!", "#34d399");
           AudioEngine.playDodge();
         }
 
         // Kiểm tra xem Anh Hùng có bị nướng?!
-        setTimeout(() => {
+        setTimeout(function() {
           if (health <= 0) {
             gameContinue = false;
             stopAutoPlay();
-            document.getElementById('btn-step').disabled = true;
-            document.getElementById('btn-auto').disabled = true;
-            heroSprite.style.opacity = '0.25';
-            heroSprite.style.transform = 'rotate(-90deg) translateY(40px)';
-            appendLog('💀 THẤT BẠI!!! Chúc mừng bạn đã có tên trên menu món tối của Rồng: Hiệp sĩ nướng lá lốt!', 'log-lose');
-            showEndModal(false, 'Chúc mừng bạn đã có tên trên menu món tối của Rồng: Hiệp sĩ nướng lá lốt!');
+            document.getElementById("btn-step").disabled = true;
+            document.getElementById("btn-auto").disabled = true;
+            heroSprite.style.opacity = "0.2";
+            heroSprite.style.transform = "rotate(-90deg) translateY(45px)";
+            appendLog("💀 THẤT BẠI!!! Chúc mừng bạn đã có tên trên menu món tối của Rồng: Hiệp sĩ nướng lá lốt!", "l-lose");
+            showResult(false, "THẤT BẠI!!! Chúc mừng bạn đã có tên trên menu món tối của Rồng: Hiệp sĩ nướng lá lốt!");
           }
           isAnimating = false;
-        }, 450);
-      }, 280);
-    }, 650);
-  }, 260);
+        }, 420);
+      }, 260);
+    }, 620);
+  }, 250);
 }
 
 function toggleAutoPlay() {
-  const btn = document.getElementById('btn-auto');
+  const btn = document.getElementById("btn-auto");
   if (autoTimer) {
     stopAutoPlay();
   } else {
-    btn.textContent = '⏸️ DỪNG TỰ ĐỘNG';
-    btn.style.background = 'linear-gradient(135deg, #d97706, #b45309)';
+    btn.textContent = "⏸️ DỪNG TỰ ĐỘNG";
+    btn.style.background = "linear-gradient(135deg, #d97706, #b45309)";
     executeTurn();
-    autoTimer = setInterval(() => {
+    autoTimer = setInterval(function() {
       if (gameContinue && !isAnimating) {
         executeTurn();
       }
-    }, 1850);
+    }, 1750);
   }
 }
 
@@ -1060,10 +1499,13 @@ function stopAutoPlay() {
     clearInterval(autoTimer);
     autoTimer = null;
   }
-  const btn = document.getElementById('btn-auto');
-  btn.textContent = '⚡ TỰ ĐỘNG CHIẾN ĐẤU';
-  btn.style.background = 'linear-gradient(135deg, #2563eb, #1d4ed8)';
+  const btn = document.getElementById("btn-auto");
+  btn.textContent = "⚡ TỰ ĐỘNG CHIẾN ĐẤU";
+  btn.style.background = "linear-gradient(135deg, #2563eb, #1d4ed8)";
 }
+
+// Khởi chạy màn hình Lên Cấp đầu tiên khi tải trang
+renderStep1();
 </script>
 </body>
 </html>
